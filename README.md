@@ -15,12 +15,12 @@ Système de gestion académique de l'UIN (projet du cours de POO en C++ moderne)
 
     cmake --preset debug
     cmake --build --preset debug
-    ./build/debug/uin-campus
+    ./build/debug/app/uin-campus
 
 ## Options de la ligne de commande
 
-    ./build/debug/uin-campus --version
-    ./build/debug/uin-campus --aide
+    ./build/debug/app/uin-campus --version
+    ./build/debug/app/uin-campus --aide
 
 ## Organisation du code
 
