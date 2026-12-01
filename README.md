@@ -24,13 +24,15 @@ Système de gestion académique de l'UIN (projet du cours de POO en C++ moderne)
 
 ## Organisation du code
 
-- version.hpp, version.cpp : version du projet
-- regles.hpp, regles.cpp : barème, seuils et mentions (chapitres 3 et 5)
-- saisie.hpp, saisie.cpp : saisie robuste (chapitres 3 et 4)
-- calculs.hpp, calculs.cpp : moyennes simple et pondérée, statistiques (chapitres 4 et 5)
-- app/main.cpp : programme principal
+- include/uincampus/ : interface publique (uincampus.hpp regroupe tout)
+- src/ : bibliothèque uincampus_core (alias uin::core)
+  - version : version et informations de construction (config.hpp généré par CMake)
+  - regles : barème, seuils des mentions
+  - saisie : saisie robuste au clavier
+  - calculs : moyennes et statistiques
+  - note, ue, etudiant : classes métier (chapitres 7 et 8)
+- app/main.cpp : saisie d'un étudiant et relevé de notes
 
-## Exemple
+## Historique
 
-Notes 12 (coefficient 2) et 15 (coefficient 1) : moyenne pondérée 13.00,
-moyenne simple 13.50, mention Assez bien.
+Un commit par étape du cours (chapitres 3 à 8).
