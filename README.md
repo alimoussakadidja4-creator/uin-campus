@@ -30,9 +30,13 @@ Système de gestion académique de l'UIN (projet du cours de POO en C++ moderne)
   - regles : barème, seuils des mentions
   - saisie : saisie robuste au clavier
   - calculs : moyennes et statistiques
-  - note, ue, etudiant : classes métier (chapitres 7 et 8)
-- app/main.cpp : saisie d'un étudiant et relevé de notes
+  - note, ue, etudiant : classes métier
+  - matricule : matricule au format UIN-AAAA-NNN et son générateur
+  - promotion : ensemble d'étudiants, inscription par déplacement, classement avec ex æquo
+- app/main.cpp : saisie d'une promotion et affichage des relevés et du classement
 
 ## Historique
 
-Un commit par étape du cours (chapitres 3 à 8).
+Un commit par étape du cours : chapitre 3 (règles, saisie), 4 (calculs), 5 (span, array,
+options), 6 (restructuration CMake), 7 (Note, UE, Etudiant), 8 (constructeurs),
+9 (Promotion, déplacement), 10 (Matricule, classement).
