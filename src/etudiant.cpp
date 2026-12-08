@@ -1,5 +1,6 @@
 #include "uincampus/etudiant.hpp"
 
+#include <algorithm>
 #include <cassert>
 #include <format>
 #include <stdexcept>
@@ -12,7 +13,7 @@ Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)}
     // Le matricule est vérifié par la classe Matricule elle-même.
     if (identite_.nom.empty() || identite_.prenom.empty()) {
         throw std::invalid_argument(std::format(
-            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule.texte()));
+            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule));
     }
 }
 
@@ -76,6 +77,12 @@ int Etudiant::creditsInscrits() const
 Mention Etudiant::mention() const
 {
     return mentionPour(moyenne());
+}
+
+const ResultatUE& Etudiant::meilleurResultat() const
+{
+    assert(aDesResultats() && "Etudiant::meilleurResultat() : aucun résultat");
+    return *std::ranges::max_element(resultats_, {}, &ResultatUE::note);
 }
 
 } // namespace uin
