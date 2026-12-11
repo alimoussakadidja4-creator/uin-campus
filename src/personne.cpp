@@ -2,7 +2,12 @@
 
 #include <format>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
+
+static_assert(std::is_abstract_v<uin::Personne>);
+static_assert(std::has_virtual_destructor_v<uin::Personne>);
+static_assert(!std::is_copy_constructible_v<uin::Personne>); // copie protégée : pas de découpage
 
 namespace uin {
 
