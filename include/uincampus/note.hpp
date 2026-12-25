@@ -3,13 +3,15 @@
 #include "uincampus/regles.hpp"
 
 #include <compare>
+#include <expected>
 #include <format>
 #include <iosfwd>
+#include <string>
 
 namespace uin {
 
 /// Note sur 20.
-/// Invariant : noteMin <= valeur() <= noteMax. Objet valeur immuable, ordonné.
+/// Invariant : noteMin <= valeur() <= noteMax.
 class Note {
   public:
     /// @throws std::invalid_argument si la valeur est hors de [noteMin ; noteMax]
@@ -19,11 +21,13 @@ class Note {
     [[nodiscard]] static Note depuisBareme(double valeur, double bareme);
 
     [[nodiscard]] double valeur() const { return valeur_; }
+
     [[nodiscard]] bool estValidante() const { return valeur_ >= seuilValidation; }
+
     [[nodiscard]] Mention mention() const { return mentionPour(valeur_); }
 
-    /// Toutes les comparaisons (==, !=, <, <=, >, >=), membre par membre.
-    /// Catégorie : std::partial_ordering (membre double), mais l'invariant exclut NaN.
+    [[nodiscard]] static std::expected<Note, std::string> essayer(double valeur);
+
     friend auto operator<=>(const Note&, const Note&) = default;
 
     friend std::ostream& operator<<(std::ostream& flux, const Note& note);
@@ -34,7 +38,6 @@ class Note {
 
 namespace litteraux {
 
-/// 14.5_note, 16_note. @throws std::invalid_argument si la valeur est hors barème.
 [[nodiscard]] Note operator""_note(long double valeur);
 [[nodiscard]] Note operator""_note(unsigned long long valeur);
 
@@ -42,7 +45,6 @@ namespace litteraux {
 
 } // namespace uin
 
-/// Affichage avec std::format / std::print : accepte les spécifications de double.
 template <> struct std::formatter<uin::Note> : std::formatter<double> {
     auto format(const uin::Note& note, std::format_context& ctx) const
     {

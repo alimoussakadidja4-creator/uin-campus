@@ -1,16 +1,12 @@
-#include "uincampus/laboratoire.hpp"
 #include "exceptions.hpp"
+#include "uincampus/laboratoire.hpp"
 #include <iostream>
 #include <stdexcept>
 
-
-int main() {
+int main()
+{
     // Creation du laboratoire
-    uin::Laboratoire lab(
-        "LAB-001",
-        "Informatique",
-        "Bloc A"
-    );
+    uin::Laboratoire lab("LAB-001", "Informatique", "Bloc A");
 
     // Creation de trois ordinateurs
     uin::Poste poste1("POSTE-001", "HP", "EliteBook");
@@ -19,19 +15,18 @@ int main() {
 
     uin::Poste poste3("POSTE-003", "Lenovo", "ThinkPad");
 
-
     // Ajout des ordinateurs au laboratoire
     lab.ajouterPoste(poste1);
     lab.ajouterPoste(poste2);
     lab.ajouterPoste(poste3);
 
-    try { 
+    try {
         uin::Poste poste4("POSTE-001", "Lenovo", "ThinkPad");
         lab.ajouterPoste(poste4);
-    } catch (const uin::PosteDejaExistantException&erreur) {
+    } catch (const uin::PosteDejaExistantException& erreur) {
         std::cout << "Exception personnalisee : " << erreur.what() << '\n';
     }
-    
+
     // Afficher des informations
     std::cout << "Laboratoire : " << lab.getNom() << '\n';
     std::cout << "Identifiant : " << lab.getId() << '\n';
@@ -43,31 +38,25 @@ int main() {
 
     if (resultat != nullptr) {
         std::cout << "Poste trouve : " << resultat->getMarque() << '\n';
-        
-        std::cout << "Modele : " << resultat->getModele() << '\n';  
-    }
-    else {
+
+        std::cout << "Modele : " << resultat->getModele() << '\n';
+    } else {
         std::cout << "Poste introuvable !\n";
     }
 
-    // verification d l'existance d'un poste 
+    // verification d l'existance d'un poste
     bool existe = lab.contientPoste("POSTE-005");
     const uin::Poste* posteIntrouvable = lab.trouverPoste("POSTE-005");
 
     if (posteIntrouvable == nullptr) {
-        std::cout <<"Recherche : poste introuvable, comportement correct. \n";
-        
+        std::cout << "Recherche : poste introuvable, comportement correct. \n";
     }
 
     // Test de l'identifiant vide
     try {
-        uin::Laboratoire mauvaisLab(
-            "LAB-001", "", "Bloc A"
-        );
+        uin::Laboratoire mauvaisLab("LAB-001", "", "Bloc A");
     } catch (const std::invalid_argument& erreur) {
-        std::cout <<"Erreur detectee : " << erreur.what() << '\n';
+        std::cout << "Erreur detectee : " << erreur.what() << '\n';
     }
     return 0;
-
-
 }

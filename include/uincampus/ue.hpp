@@ -1,5 +1,9 @@
 #pragma once
 
+#include "uincampus/evaluation.hpp"
+
+#include <memory>
+#include <span>
 #include <string>
 
 namespace uin {
@@ -9,10 +13,10 @@ namespace uin {
 class UE {
   public:
     /// @throws std::invalid_argument si un invariant n'est pas respecté
-    UE(std::string code, std::string intitule, int credits, double coefficient);
+    UE(std::string code, std::string intitule, int credits, double coefficient,
+       std::shared_ptr<const ModeEvaluation> evaluation = nullptr);
 
     /// UE dont le coefficient est égal au nombre de crédits.
-    /// @throws std::invalid_argument si un invariant n'est pas respecté
     UE(std::string code, std::string intitule, int credits);
 
     [[nodiscard]] const std::string& code() const { return code_; }
@@ -20,11 +24,19 @@ class UE {
     [[nodiscard]] int credits() const { return credits_; }
     [[nodiscard]] double coefficient() const { return coefficient_; }
 
+    [[nodiscard]] const ModeEvaluation& evaluation() const { return *evaluation_; }
+
+    [[nodiscard]] Note noteFinale(std::span<const Note> epreuves) const
+    {
+        return evaluation_->noteFinale(epreuves);
+    }
+
   private:
     std::string code_;
     std::string intitule_;
     int credits_;
     double coefficient_;
+    std::shared_ptr<const ModeEvaluation> evaluation_;
 };
 
 } // namespace uin

@@ -8,13 +8,14 @@
 
 namespace uin {
 
-/// Matricule d'étudiant au format PREFIXE-AAAA-NNN (ex. UIN-2026-001).
+/// Matricule d'étudiant au format PREFIXE-AAAA-NNN.
+/// Exemple : UIN-2026-001.
 /// Invariant : estValide(texte()).
 class Matricule {
   public:
-    class Generateur; // classe imbriquée, définie plus bas
+    class Generateur;
 
-    static constexpr std::string_view prefixe = "UIN"; // constante de classe
+    static constexpr std::string_view prefixe = "UIN";
     static constexpr int numeroMax = 999;
 
     /// @throws std::invalid_argument si le format est invalide
@@ -24,14 +25,17 @@ class Matricule {
     [[nodiscard]] static bool estValide(std::string_view texte);
 
     [[nodiscard]] const std::string& texte() const { return texte_; }
+
     [[nodiscard]] int annee() const;
+
     [[nodiscard]] int numero() const;
 
     /// Ordre alphabétique, donc chronologique par année puis par numéro.
     friend auto operator<=>(const Matricule&, const Matricule&) = default;
+
     friend bool operator==(const Matricule&, const Matricule&) = default;
 
-    /// Comparaison directe avec un texte : m == "UIN-2026-001" et "UIN-2026-001" == m.
+    /// Comparaison directe avec un texte.
     friend bool operator==(const Matricule& m, std::string_view texte) { return m.texte_ == texte; }
 
     friend std::ostream& operator<<(std::ostream& flux, const Matricule& m);
@@ -44,14 +48,17 @@ class Matricule {
 /// Invariant : 0 <= dernierNumero() <= Matricule::numeroMax.
 class Matricule::Generateur {
   public:
-    /// @param dernierNumero numéro déjà attribué (pour reprendre une numérotation)
+    /// @param dernierNumero numéro déjà attribué
     /// @throws std::invalid_argument si l'année ou le numéro sont invalides
     explicit Generateur(int annee, int dernierNumero = 0);
 
-    /// @throws std::length_error si tous les numéros de l'année sont épuisés
+    /// Génère le prochain matricule disponible.
+    /// Garantie : forte.
+    /// @throws CapaciteAtteinte si tous les numéros de l'année sont épuisés
     [[nodiscard]] Matricule suivant();
 
     [[nodiscard]] int annee() const { return annee_; }
+
     [[nodiscard]] int dernierNumero() const { return dernierNumero_; }
 
   private:

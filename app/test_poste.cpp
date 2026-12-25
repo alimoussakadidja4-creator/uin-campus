@@ -1,11 +1,11 @@
 #include "uincampus/poste.hpp"
 #include <iostream>
 
-int main() {
+int main()
+{
 
-uin::Poste ordinateur("POSTE-001", "HP", "EliteBook");
+    uin::Poste ordinateur("POSTE-001", "HP", "EliteBook");
 
- 
     std::cout << "Identifiant : " << ordinateur.getId() << '\n';
     std::cout << "Marque : " << ordinateur.getMarque() << '\n';
     std::cout << "Modele : " << ordinateur.getModele() << '\n';
@@ -13,8 +13,7 @@ uin::Poste ordinateur("POSTE-001", "HP", "EliteBook");
 
     ordinateur.changerEtat(uin::EtatPoste::EnPanne);
 
-    std::cout <<"Nouvel etat : " << static_cast<int>(ordinateur.getEtat()) << '\n';
-    
-return 0;
+    std::cout << "Nouvel etat : " << static_cast<int>(ordinateur.getEtat()) << '\n';
 
+    return 0;
 }
