@@ -4,14 +4,14 @@
 // Pratique pour les programmes, mais les fichiers de la bibliothèque
 // incluent individuellement les en-têtes dont ils ont besoin.
 
-#include "erreurs.hpp"
-#include "exceptions.hpp"
 #include "uincampus/administratif.hpp"
 #include "uincampus/calculs.hpp"
 #include "uincampus/creneau.hpp"
 #include "uincampus/enseignant.hpp"
+#include "uincampus/erreurs.hpp"
 #include "uincampus/etudiant.hpp"
 #include "uincampus/evaluation.hpp"
+#include "uincampus/exceptions.hpp"
 #include "uincampus/laboratoire.hpp"
 #include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
