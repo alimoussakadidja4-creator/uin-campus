@@ -4,7 +4,7 @@ project(UINCampus
     VERSION 0.1.0
     DESCRIPTION "Système de gestion académique de l'UIN"
     LANGUAGES CXX)
-
+include(CTest)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(UIN_ACTIVER_SANITIZERS "Activer AddressSanitizer et UBSan" OFF)
@@ -32,5 +32,14 @@ endif()
 # ---------------------------------------------------------------
 # Sous-projets
 # ---------------------------------------------------------------
+
+include(FetchContent)
+
+FetchContent_Declare(json
+    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    SYSTEM
+)
+
+FetchContent_MakeAvailable(json)
 add_subdirectory(src)
 add_subdirectory(app)

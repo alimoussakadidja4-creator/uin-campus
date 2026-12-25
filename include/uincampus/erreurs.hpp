@@ -5,28 +5,42 @@
 
 namespace uin {
 
-/// Classe de base des erreurs métier de UIN-Campus.
+/// Base de toutes les erreurs métier de UIN-Campus.
 class ErreurUIN : public std::runtime_error {
-  public:
+public:
     using std::runtime_error::runtime_error;
 };
 
-/// Une donnée existe déjà.
+/// Une donnée entre en conflit avec une donnée existante.
 class ConflitDonnees final : public ErreurUIN {
-  public:
+public:
     using ErreurUIN::ErreurUIN;
 };
 
 /// Une capacité maximale est atteinte.
 class CapaciteAtteinte final : public ErreurUIN {
-  public:
+public:
     using ErreurUIN::ErreurUIN;
 };
 
-/// La saisie a été interrompue.
+/// L'entrée standard a été fermée pendant une saisie.
 class SaisieInterrompue final : public ErreurUIN {
-  public:
-    SaisieInterrompue() : ErreurUIN{"Saisie interrompue : fin de l'entrée"} {}
+public:
+    SaisieInterrompue()
+        : ErreurUIN{"Saisie interrompue : fin de l'entrée"}
+    {}
+};
+
+/// Un fichier de données est illisible, incohérent ou d'une version inconnue.
+class FormatInvalide final : public ErreurUIN {
+public:
+    using ErreurUIN::ErreurUIN;
+};
+
+/// Une opération sur un fichier a échoué.
+class ErreurFichier final : public ErreurUIN {
+public:
+    using ErreurUIN::ErreurUIN;
 };
 
 static_assert(std::is_nothrow_copy_constructible_v<ConflitDonnees>);
